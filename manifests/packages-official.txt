@@ -1,0 +1,50 @@
+# Hyprland desktop and portals
+hyprland
+waybar
+rofi
+hyprlock
+quickshell
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+xorg-xwayland
+
+# Wallpaper, capture and clipboard
+awww
+grim
+slurp
+cliphist
+wl-clipboard
+imagemagick
+
+# Audio, notifications and desktop agents
+pipewire
+pipewire-pulse
+wireplumber
+dunst
+network-manager-applet
+polkit-kde-agent
+playerctl
+pavucontrol
+libnotify
+
+# Applications and utilities referenced by configuration
+kitty
+firefox
+thunar
+brightnessctl
+blueman
+jq
+ripgrep
+btop
+cava
+nwg-look
+git
+curl
+unzip
+
+# Theme and fonts
+papirus-icon-theme
+ttf-jetbrains-mono-nerd
+otf-font-awesome
+noto-fonts
+noto-fonts-emoji

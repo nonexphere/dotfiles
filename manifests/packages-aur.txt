@@ -1,0 +1,2 @@
+# Reviewed AUR-only packages.
+wlogout

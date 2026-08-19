@@ -1,0 +1,12 @@
+# Paths relative to HOME that this repository manages.
+.config/btop
+.config/cava
+.config/gtk-3.0
+.config/hypr
+.config/kitty
+.config/nwg-look
+.config/quickshell/hyprquickpaper
+.config/rofi
+.config/waybar
+.config/wlogout
+Pictures/Wallpapers
