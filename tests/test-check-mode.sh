@@ -32,17 +32,17 @@ DOTFILES_OS_RELEASE_FILE="$TEST_OS_RELEASE" \
 DOTFILES_ROOT_PREFIX="$FIXTURE_ROOT" \
     bash "$REPO_DIR/install.sh" --check --profile acer-predator > "$FIXTURE_ROOT/pass.log"
 
-rm -- "$TEST_BIN/hyprlock"
+rm -- "$FIXTURE_ROOT/usr/lib/polkit-kde-authentication-agent-1"
 if HOME="$TEST_HOME" \
     PATH="$TEST_BIN:/usr/bin:/bin" \
     DOTFILES_OS_RELEASE_FILE="$TEST_OS_RELEASE" \
     DOTFILES_ROOT_PREFIX="$FIXTURE_ROOT" \
         bash "$REPO_DIR/install.sh" --check --profile acer-predator > "$FIXTURE_ROOT/fail.log" 2>&1; then
-    printf 'FAIL: --check succeeded with required command hyprlock absent\n' >&2
+    printf 'FAIL: --check succeeded with required absolute command absent\n' >&2
     exit 1
 fi
 
-grep -q 'hyprlock' "$FIXTURE_ROOT/fail.log" || {
+grep -q '/usr/lib/polkit-kde-authentication-agent-1' "$FIXTURE_ROOT/fail.log" || {
     printf 'FAIL: missing command was not identified\n' >&2
     exit 1
 }
