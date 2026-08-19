@@ -7,6 +7,12 @@ import Quickshell.Wayland
 PanelWindow {
     id: main
 
+    readonly property string homeDir: Quickshell.env("HOME")
+    readonly property string wallpaperDir: configs.wallpaper_path.startsWith("/")
+        ? configs.wallpaper_path : homeDir + "/" + configs.wallpaper_path
+    readonly property string cacheDir: configs.cache_path.startsWith("/")
+        ? configs.cache_path : homeDir + "/" + configs.cache_path
+
     // ---- Easy-to-edit settings ----
     property int speed: 5000          // scroll animation speed
     property int animDuration: 100    // ms for scroll animation
@@ -47,7 +53,7 @@ PanelWindow {
 
     FolderListModel {
         id: folderModel
-        folder: "file://" + configs.wallpaper_path
+        folder: "file://" + main.wallpaperDir
         showDirs: false
         nameFilters: ["*.png", "*.jpg"]
         sortField: FolderListModel.Name
@@ -165,7 +171,7 @@ PanelWindow {
                     cache: false
                     smooth: true
 
-                    source: "file://" + configs.cache_path + fileName
+                    source: "file://" + main.cacheDir + fileName
 
                     // Decode once at the largest size this image will ever be shown at
                     // (the active/zoomed size), rather than tracking the animating

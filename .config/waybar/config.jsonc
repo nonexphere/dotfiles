@@ -5,7 +5,7 @@
     "height": 24,
     "spacing": 2,
 
-    "modules-left": ["cpu", "custom/gpu", "memory", "temperature"],
+    "modules-left": ["cpu", "memory", "custom/temperature"],
     "modules-center": ["clock"],
     "modules-right": ["mpris", "pulseaudio", "custom/power"],
 
@@ -20,21 +20,11 @@
         "interval": 2
     },
 
-    "custom/gpu": {
-        "exec": "/home/rp34/.config/waybar/scripts/gpu_usage.sh",
-        "interval": 2,
-        "format": "GPU {}%",
-        "tooltip-format": "Skylake-H GT2: {}%"
-    },
-    
-    "temperature": {
-        "hwmon-path": "/sys/class/hwmon/hwmon5/temp1_input",
-        "critical-threshold": 80,
-        "format": " {temperatureC}°C",
-        "format-critical": " {temperatureC}°C",
-        "tooltip": true,
-        "tooltip-format": "CPU Temp: {temperatureC}°C",
-        "interval": 2
+    "custom/temperature": {
+        "exec": "$HOME/.config/waybar/scripts/cpu_temperature.sh",
+        "interval": 5,
+        "format": "{}",
+        "tooltip": false
     },
 
     "clock": {

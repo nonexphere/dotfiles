@@ -1,11 +1,9 @@
 -- ~/.config/hypr/hyprland.lua
 -- Docs: https://wiki.hypr.land/Configuring/Start/
 
--- Old: monitor = eDP-1,disable
--- Old: monitor = HDMI-A-1,preferred,auto,1
-
-hl.monitor({ output = "eDP-1", disabled = true })
-hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto", scale = 1 })
+-- No fixed monitor rule is intentional. Hyprland enables connected outputs at
+-- their preferred mode by default, keeping the laptop panel available whether
+-- or not an external display is connected.
 
 ---- MY PROGRAMS ----
 
@@ -13,7 +11,10 @@ mainMod    = "SUPER"
 terminal   = "kitty"
 menu       = "rofi -show drun"
 fileManager = "thunar"
-browser    = "brave"
+browser    = "firefox"
+
+local home = os.getenv("HOME")
+local defaultWallpaper = string.format("%q", home .. "/Pictures/Wallpapers/w4.png")
 
 
 ---- AUTOSTART ----
@@ -22,15 +23,15 @@ browser    = "brave"
 -- so these are wrapped in the hyprland.start event, same timing as exec-once.
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("waybar")
-    hl.exec_cmd("dunst")
-    hl.exec_cmd("nm-applet")
+    hl.exec_cmd("pgrep -x waybar >/dev/null || waybar")
+    hl.exec_cmd("pgrep -x dunst >/dev/null || dunst")
+    hl.exec_cmd("pgrep -x nm-applet >/dev/null || nm-applet --indicator")
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
-    hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
+    hl.exec_cmd("pgrep -f polkit-kde-authentication-agent-1 >/dev/null || /usr/lib/polkit-kde-authentication-agent-1")
 
-    hl.exec_cmd("awww-daemon")
-    hl.exec_cmd("sleep 1 && awww img /home/rp34/Pictures/Wallpapers/w3.png")
+    hl.exec_cmd("pgrep -x awww-daemon >/dev/null || awww-daemon")
+    hl.exec_cmd("sleep 1 && awww img " .. defaultWallpaper)
 end)
 
 ---- ENVIRONMENT VARIABLES ----
@@ -43,7 +44,7 @@ hl.env("MOZ_ENABLE_WAYLAND", "1")
 
 hl.config({
     input = {
-        kb_layout = "us,latam",
+        kb_layout = "br,us",
         follow_mouse = 1,
         sensitivity = 0.5,
         touchpad = {
@@ -111,5 +112,8 @@ hl.config({
 
 ---- SPLIT-OUT FILES ----
 
+-- Profiles may add ~/.config/hypr/hardware.lua. The portable configuration
+-- remains valid when no machine-specific file is installed.
+pcall(require, "hardware")
 require("keybinds")
 require("rules")
