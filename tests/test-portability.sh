@@ -26,9 +26,18 @@ fi
 grep -q 'browser[[:space:]]*=[[:space:]]*"firefox"' "$CONFIG_DIR/hypr/hyprland.lua" \
     || fail 'browser is not aligned with the official package manifest'
 
-for package_name in dunst network-manager-applet polkit-kde-agent playerctl pavucontrol jq imagemagick papirus-icon-theme brightnessctl blueman; do
+for package_name in dunst network-manager-applet polkit-kde-agent playerctl pavucontrol jq imagemagick papirus-icon-theme brightnessctl blueman hypridle; do
     grep -qx "$package_name" "$PACKAGES" || fail "missing official dependency: $package_name"
 done
+
+HYPRIDLE_CONFIG="$CONFIG_DIR/hypr/hypridle.conf"
+[[ -f "$HYPRIDLE_CONFIG" ]] || fail 'Hypridle configuration is missing'
+grep -q '^ *before_sleep_cmd = loginctl lock-session' "$HYPRIDLE_CONFIG" \
+    || fail 'session is not locked before suspend'
+grep -q '^ *lock_cmd = pidof hyprlock || hyprlock' "$HYPRIDLE_CONFIG" \
+    || fail 'Hypridle does not start Hyprlock safely'
+grep -q 'hypridle' "$CONFIG_DIR/hypr/hyprland.lua" \
+    || fail 'Hypridle is not started with the Hyprland session'
 
 for command_name in waybar dunst nm-applet wl-paste cliphist awww hyprlock wlogout quickshell grim slurp wl-copy wpctl playerctl pavucontrol brightnessctl jq; do
     grep -q "$command_name" "$REPO_DIR/manifests/runtime-commands.tsv" \

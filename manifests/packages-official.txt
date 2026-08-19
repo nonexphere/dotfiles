@@ -3,6 +3,7 @@ hyprland
 waybar
 rofi
 hyprlock
+hypridle
 quickshell
 xdg-desktop-portal-hyprland
 xdg-desktop-portal-gtk

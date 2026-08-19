@@ -4,6 +4,7 @@ hyprctl	hyprland	required
 waybar	waybar	required
 rofi	rofi	required
 hyprlock	hyprlock	required
+hypridle	hypridle	required
 wlogout	wlogout (AUR)	required
 quickshell	quickshell	required
 awww-daemon	awww	required
@@ -26,4 +27,6 @@ brightnessctl	brightnessctl	required
 jq	jq	required
 convert	imagemagick	required
 systemctl	systemd	required
+loginctl	systemd	required
+pidof	procps-ng	required
 pgrep	procps-ng	required
