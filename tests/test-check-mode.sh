@@ -16,19 +16,27 @@ printf 'ID=arch\nPRETTY_NAME="Arch Linux Test"\n' > "$TEST_OS_RELEASE"
 
 while IFS=$'\t' read -r command_name _package requirement; do
     [[ "$command_name" == 'command' || -z "$command_name" || "$requirement" != 'required' ]] && continue
-    printf '#!/usr/bin/env bash\nexit 0\n' > "$TEST_BIN/$command_name"
-    chmod +x "$TEST_BIN/$command_name"
+    if [[ "$command_name" == /* ]]; then
+        fixture_command="$FIXTURE_ROOT$command_name"
+    else
+        fixture_command="$TEST_BIN/$command_name"
+    fi
+    mkdir -p "$(dirname "$fixture_command")"
+    printf '#!/usr/bin/env bash\nexit 0\n' > "$fixture_command"
+    chmod +x "$fixture_command"
 done < "$REPO_DIR/manifests/runtime-commands.tsv"
 
 HOME="$TEST_HOME" \
 PATH="$TEST_BIN:/usr/bin:/bin" \
 DOTFILES_OS_RELEASE_FILE="$TEST_OS_RELEASE" \
+DOTFILES_ROOT_PREFIX="$FIXTURE_ROOT" \
     bash "$REPO_DIR/install.sh" --check --profile acer-predator > "$FIXTURE_ROOT/pass.log"
 
 rm -- "$TEST_BIN/hyprlock"
 if HOME="$TEST_HOME" \
     PATH="$TEST_BIN:/usr/bin:/bin" \
     DOTFILES_OS_RELEASE_FILE="$TEST_OS_RELEASE" \
+    DOTFILES_ROOT_PREFIX="$FIXTURE_ROOT" \
         bash "$REPO_DIR/install.sh" --check --profile acer-predator > "$FIXTURE_ROOT/fail.log" 2>&1; then
     printf 'FAIL: --check succeeded with required command hyprlock absent\n' >&2
     exit 1

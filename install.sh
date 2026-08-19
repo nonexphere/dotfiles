@@ -182,7 +182,7 @@ else
 fi
 
 check_repository() {
-    local failed=false relative_path source_path command_name package_name requirement label asset
+    local failed=false relative_path source_path command_name package_name requirement label asset command_path
     for relative_path in "${MANAGED_PATHS[@]}"; do
         if ! validate_relative_path "$relative_path"; then
             error "Unsafe managed path: $relative_path"
@@ -201,10 +201,14 @@ check_repository() {
     fi
     while IFS=$'\t' read -r command_name package_name requirement; do
         [[ "$command_name" == 'command' || -z "$command_name" || "$requirement" != 'required' ]] && continue
-        if ! command -v "$command_name" >/dev/null 2>&1; then
-            error "Missing required command: $command_name (package: $package_name)"
-            failed=true
+        if [[ "$command_name" == /* ]]; then
+            command_path="${DOTFILES_ROOT_PREFIX:-}$command_name"
+            [[ -x "$command_path" ]] && continue
+        elif command -v "$command_name" >/dev/null 2>&1; then
+            continue
         fi
+        error "Missing required command: $command_name (package: $package_name)"
+        failed=true
     done < "$RUNTIME_COMMANDS_FILE"
     while IFS=$'\t' read -r label asset; do
         [[ "$label" == 'label' || -z "$label" ]] && continue
