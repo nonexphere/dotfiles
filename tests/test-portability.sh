@@ -44,6 +44,16 @@ for command_name in waybar dunst nm-applet wl-paste cliphist awww hyprlock wlogo
         || fail "runtime command is not declared: $command_name"
 done
 
+WAYBAR_CONFIG="$CONFIG_DIR/waybar/config.jsonc"
+for module_name in hyprland/workspaces network tray; do
+    grep -q "\"$module_name\"" "$WAYBAR_CONFIG" \
+        || fail "Waybar does not expose required usability module: $module_name"
+done
+grep -q 'nm-connection-editor' "$WAYBAR_CONFIG" \
+    || fail 'Waybar network module does not provide a clickable connection editor'
+grep -q '^nm-connection-editor[[:space:]]' "$REPO_DIR/manifests/runtime-commands.tsv" \
+    || fail 'NetworkManager connection editor is not declared as a runtime command'
+
 while IFS=$'\t' read -r label asset; do
     [[ "$label" == 'label' || -z "$label" ]] && continue
     [[ -f "$REPO_DIR/$asset" ]] || fail "declared asset is missing: $asset"

@@ -20,6 +20,7 @@ firefox	firefox	required
 thunar	thunar	required
 dunst	dunst	required
 nm-applet	network-manager-applet	required
+nm-connection-editor	network-manager-applet	required
 /usr/lib/polkit-kde-authentication-agent-1	polkit-kde-agent	required
 playerctl	playerctl	required
 pavucontrol	pavucontrol	required

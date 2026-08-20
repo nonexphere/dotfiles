@@ -5,9 +5,17 @@
     "height": 24,
     "spacing": 2,
 
-    "modules-left": ["cpu", "memory", "custom/temperature"],
+    "modules-left": ["hyprland/workspaces", "cpu", "memory", "custom/temperature"],
     "modules-center": ["clock"],
-    "modules-right": ["mpris", "pulseaudio", "custom/power"],
+    "modules-right": ["mpris", "network", "pulseaudio", "tray", "custom/power"],
+
+    "hyprland/workspaces": {
+        "all-outputs": true,
+        "disable-scroll": false,
+        "format": "{name}",
+        "on-click": "activate",
+        "sort-by-number": true
+    },
 
     "cpu": {
         "format": "CPU {usage}%",
@@ -49,6 +57,20 @@
         "tooltip": false,
         "on-click": "pavucontrol",
         "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+
+    "network": {
+        "format-wifi": "  {essid}",
+        "format-ethernet": "󰈀  Wired",
+        "format-disconnected": "󰖪  Offline",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}/{cidr}",
+        "tooltip-format-ethernet": "{ifname}\n{ipaddr}/{cidr}",
+        "tooltip-format-disconnected": "Network disconnected",
+        "on-click": "nm-connection-editor"
+    },
+
+    "tray": {
+        "spacing": 8
     },
 
     "custom/power": {

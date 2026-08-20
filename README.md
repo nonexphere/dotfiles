@@ -27,6 +27,26 @@ This repository installs desktop packages and user configuration only. It does *
 
 Those belong to the operating-system provisioning process. Never run this installer as root.
 
+## First login quick start
+
+`SUPER` means the Windows/logo key. The session starts Waybar, Dunst,
+NetworkManager's tray applet, Hypridle, clipboard history, the Polkit agent and
+the wallpaper daemon automatically.
+
+- `SUPER+D`: open the Rofi application menu.
+- `SUPER+T`: open Kitty.
+- `SUPER+E`: open Thunar.
+- `SUPER+B`: open Firefox.
+- `SUPER+1` through `SUPER+0`: switch to workspaces 1 through 10.
+- `SUPER+SHIFT+1` through `SUPER+SHIFT+0`: move the active window to a workspace.
+- `SUPER+Q`: close the active window.
+- `SUPER+Tab`: lock the session.
+- `SUPER+grave` (the key below Escape): open the logout/power menu.
+
+Waybar displays clickable workspaces on the left and network, audio, tray and
+power controls on the right. Click the network indicator to open
+`nm-connection-editor`; the tray also exposes the `nm-applet` Wi-Fi menu.
+
 ## Package sources
 
 - Official packages: [`manifests/packages-official.txt`](manifests/packages-official.txt)

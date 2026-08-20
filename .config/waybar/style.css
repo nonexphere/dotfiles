@@ -36,12 +36,40 @@ window#waybar {
 #cpu,
 #memory,
 #clock,
+#network,
 #pulseaudio,
+#tray,
 #mpris,
 #custom-power,
 #custom-temperature {
     padding: 0 10px;
     margin: 0 2px;
+}
+
+/* Workspaces are visible and clickable so navigation is discoverable. */
+#workspaces {
+    padding: 0 4px;
+}
+
+#workspaces button {
+    color: #8b93a7;
+    padding: 0 7px;
+    border-radius: 8px;
+}
+
+#workspaces button.active {
+    color: #ffffff;
+    background-color: rgba(122, 162, 247, 0.35);
+}
+
+#workspaces button.urgent {
+    color: #ffffff;
+    background-color: #f7768e;
+}
+
+#workspaces button:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.12);
 }
 
 /* Power */
@@ -87,6 +115,7 @@ tooltip label {
 #memory,
 #custom-temperature,
 #clock,
+#network,
 #pulseaudio,
 #mpris,
 #custom-power {
@@ -97,6 +126,7 @@ tooltip label {
 #memory:hover,
 #custom-temperature:hover,
 #clock:hover,
+#network:hover,
 #pulseaudio:hover,
 #mpris:hover,
 #custom-power:hover {
