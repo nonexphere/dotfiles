@@ -21,6 +21,7 @@ imagemagick
 pipewire
 pipewire-pulse
 wireplumber
+rtkit
 dunst
 network-manager-applet
 polkit-kde-agent

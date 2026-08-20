@@ -26,7 +26,7 @@ fi
 grep -q 'browser[[:space:]]*=[[:space:]]*"firefox"' "$CONFIG_DIR/hypr/hyprland.lua" \
     || fail 'browser is not aligned with the official package manifest'
 
-for package_name in dunst network-manager-applet polkit-kde-agent playerctl pavucontrol jq imagemagick papirus-icon-theme brightnessctl blueman hypridle; do
+for package_name in dunst network-manager-applet polkit-kde-agent playerctl pavucontrol jq imagemagick papirus-icon-theme brightnessctl blueman hypridle rtkit; do
     grep -qx "$package_name" "$PACKAGES" || fail "missing official dependency: $package_name"
 done
 
