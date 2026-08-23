@@ -1,7 +1,7 @@
 {
     "layer": "top",
     "position": "top",
-    "exclusive": false,
+    "exclusive": true,
     "height": 24,
     "spacing": 2,
 
