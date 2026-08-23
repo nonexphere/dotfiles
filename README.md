@@ -39,6 +39,8 @@ the wallpaper daemon automatically.
 - `SUPER+B`: open Firefox.
 - `SUPER+1` through `SUPER+0`: switch to workspaces 1 through 10.
 - `SUPER+SHIFT+1` through `SUPER+SHIFT+0`: move the active window to a workspace.
+- Numpad `1` through `9` with Num Lock enabled: switch to persistent workspaces 1 through 9, matching the GNOME bindings on this machine.
+- `CTRL` + numpad `1` through `9`: move the active window to the selected workspace.
 - `SUPER+Q`: close the active window.
 - `SUPER+Tab`: lock the session.
 - `SUPER+grave` (the key below Escape): open the logout/power menu.

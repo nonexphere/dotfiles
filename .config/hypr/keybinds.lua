@@ -98,6 +98,16 @@ for i = 1, 10 do
     hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
+-- Match the GNOME numpad workflow on this machine. Workspaces 1-9 remain
+-- available even when empty; Num Lock + KP_1..KP_9 switches directly, while
+-- CTRL + KP_1..KP_9 moves the active window to the selected workspace.
+for i = 1, 9 do
+    local keypad_key = "KP_" .. i
+    hl.workspace_rule({ workspace = tostring(i), persistent = true })
+    hl.bind(keypad_key, hl.dsp.focus({ workspace = i }))
+    hl.bind("CTRL + " .. keypad_key, hl.dsp.window.move({ workspace = i }))
+end
+
 -- Media keys (confirmed pattern from the official example config)
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"), { locked = true, repeating = true })

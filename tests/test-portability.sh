@@ -54,6 +54,18 @@ grep -q 'nm-connection-editor' "$WAYBAR_CONFIG" \
 grep -q '^nm-connection-editor[[:space:]]' "$REPO_DIR/manifests/runtime-commands.tsv" \
     || fail 'NetworkManager connection editor is not declared as a runtime command'
 
+KEYBINDS_CONFIG="$CONFIG_DIR/hypr/keybinds.lua"
+grep -Fq 'for i = 1, 9 do' "$KEYBINDS_CONFIG" \
+    || fail 'nine GNOME-compatible numpad workspaces are not declared'
+grep -Fq 'hl.workspace_rule({ workspace = tostring(i), persistent = true })' "$KEYBINDS_CONFIG" \
+    || fail 'workspaces 1 through 9 are not persistent'
+grep -Fq 'local keypad_key = "KP_" .. i' "$KEYBINDS_CONFIG" \
+    || fail 'numpad workspace keysyms are not generated'
+grep -Fq 'hl.bind(keypad_key, hl.dsp.focus({ workspace = i }))' "$KEYBINDS_CONFIG" \
+    || fail 'bare numpad keys do not switch workspaces'
+grep -Fq 'hl.bind("CTRL + " .. keypad_key, hl.dsp.window.move({ workspace = i }))' "$KEYBINDS_CONFIG" \
+    || fail 'Ctrl+numpad does not move the active window'
+
 while IFS=$'\t' read -r label asset; do
     [[ "$label" == 'label' || -z "$label" ]] && continue
     [[ -f "$REPO_DIR/$asset" ]] || fail "declared asset is missing: $asset"
