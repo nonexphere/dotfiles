@@ -27,6 +27,11 @@ This repository installs desktop packages and user configuration only. It does *
 
 Those belong to the operating-system provisioning process. Never run this installer as root.
 
+The shared-storage Waybar frontend expects the machine provisioning layer to
+install the root-owned `/usr/local/libexec/arch-internal-storage-control` helper
+and its exact-command sudoers policy. The desktop installer never creates or
+modifies that privileged helper itself.
+
 ## First login quick start
 
 `SUPER` means the Windows/logo key. The session starts Waybar, Dunst,
@@ -48,6 +53,12 @@ the wallpaper daemon automatically.
 Waybar displays clickable workspaces on the left and network, audio, tray and
 power controls on the right. Click the network indicator to open
 `nm-connection-editor`; the tray also exposes the `nm-applet` Wi-Fi menu.
+
+On the Acer Predator installation, the disk icon reports the separately
+provisioned shared-ZFS state. Clicking it toggles only the reviewed read-only
+dataset allowlist. Actual mounts live below root-owned `/mnt/internal-arch`;
+`~/storage` is only a convenience link. A partial or busy state fails closed and
+must be inspected in a terminal.
 
 ## Package sources
 

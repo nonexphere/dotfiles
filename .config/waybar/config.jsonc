@@ -7,7 +7,7 @@
 
     "modules-left": ["hyprland/workspaces", "cpu", "memory", "custom/temperature"],
     "modules-center": ["clock"],
-    "modules-right": ["mpris", "network", "pulseaudio", "tray", "custom/power"],
+    "modules-right": ["mpris", "network", "pulseaudio", "tray", "custom/internal-storage", "custom/power"],
 
     "hyprland/workspaces": {
         "all-outputs": true,
@@ -71,6 +71,15 @@
 
     "tray": {
         "spacing": 8
+    },
+
+    "custom/internal-storage": {
+        "exec": "$HOME/.config/waybar/scripts/internal_storage_status.sh",
+        "on-click": "$HOME/.config/waybar/scripts/internal_storage_toggle.sh",
+        "return-type": "json",
+        "interval": 5,
+        "exec-on-event": true,
+        "format": "{text}"
     },
 
     "custom/power": {

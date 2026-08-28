@@ -26,6 +26,9 @@ playerctl	playerctl	required
 pavucontrol	pavucontrol	required
 brightnessctl	brightnessctl	required
 jq	jq	required
+notify-send	libnotify	required
+findmnt	util-linux	required
+sudo	sudo	required
 convert	imagemagick	required
 systemctl	systemd	required
 loginctl	systemd	required

@@ -28,6 +28,8 @@ polkit-kde-agent
 playerctl
 pavucontrol
 libnotify
+sudo
+util-linux
 
 # Applications and utilities referenced by configuration
 kitty

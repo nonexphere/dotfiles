@@ -26,7 +26,7 @@ fi
 grep -q 'browser[[:space:]]*=[[:space:]]*"firefox"' "$CONFIG_DIR/hypr/hyprland.lua" \
     || fail 'browser is not aligned with the official package manifest'
 
-for package_name in dunst network-manager-applet polkit-kde-agent playerctl pavucontrol jq imagemagick papirus-icon-theme brightnessctl blueman hypridle rtkit; do
+for package_name in dunst network-manager-applet polkit-kde-agent playerctl pavucontrol jq imagemagick papirus-icon-theme brightnessctl blueman hypridle rtkit libnotify sudo util-linux; do
     grep -qx "$package_name" "$PACKAGES" || fail "missing official dependency: $package_name"
 done
 
@@ -38,6 +38,13 @@ grep -q '^ *lock_cmd = pidof hyprlock || hyprlock' "$HYPRIDLE_CONFIG" \
     || fail 'Hypridle does not start Hyprlock safely'
 grep -q 'hypridle' "$CONFIG_DIR/hypr/hyprland.lua" \
     || fail 'Hypridle is not started with the Hyprland session'
+grep -Fq "hyprctl dispatch 'hl.dsp.dpms({ action = \"disable\" })'" "$HYPRIDLE_CONFIG" \
+    || fail 'Hypridle does not use the Hyprland 0.56 Lua DPMS disable dispatcher'
+grep -Fq "hyprctl dispatch 'hl.dsp.dpms({ action = \"enable\" })'" "$HYPRIDLE_CONFIG" \
+    || fail 'Hypridle does not use the Hyprland 0.56 Lua DPMS enable dispatcher'
+if grep -Eq 'hyprctl dispatch dpms (off|on)' "$HYPRIDLE_CONFIG"; then
+    fail 'Hypridle still contains the obsolete pre-Lua DPMS dispatcher'
+fi
 
 for command_name in waybar dunst nm-applet wl-paste cliphist awww hyprlock wlogout quickshell grim slurp wl-copy wpctl playerctl pavucontrol brightnessctl jq; do
     grep -q "$command_name" "$REPO_DIR/manifests/runtime-commands.tsv" \
@@ -53,6 +60,21 @@ grep -q 'nm-connection-editor' "$WAYBAR_CONFIG" \
     || fail 'Waybar network module does not provide a clickable connection editor'
 grep -q '^nm-connection-editor[[:space:]]' "$REPO_DIR/manifests/runtime-commands.tsv" \
     || fail 'NetworkManager connection editor is not declared as a runtime command'
+jq -e '
+    .["custom/internal-storage"].exec == "$HOME/.config/waybar/scripts/internal_storage_status.sh" and
+    .["custom/internal-storage"]["on-click"] == "$HOME/.config/waybar/scripts/internal_storage_toggle.sh" and
+    .["custom/internal-storage"]["return-type"] == "json" and
+    (."modules-right" | index("custom/internal-storage") != null)
+' "$WAYBAR_CONFIG" >/dev/null \
+    || fail 'Waybar internal-storage status/toggle module is incomplete'
+for storage_script in internal_storage_status.sh internal_storage_toggle.sh; do
+    [[ -f "$CONFIG_DIR/waybar/scripts/$storage_script" ]] \
+        || fail "Waybar storage script is missing: $storage_script"
+done
+for storage_command in notify-send findmnt sudo; do
+    grep -q "^${storage_command}[[:space:]]" "$REPO_DIR/manifests/runtime-commands.tsv" \
+        || fail "Waybar storage runtime command is not declared: $storage_command"
+done
 
 KEYBINDS_CONFIG="$CONFIG_DIR/hypr/keybinds.lua"
 grep -Fq 'for i = 1, 9 do' "$KEYBINDS_CONFIG" \

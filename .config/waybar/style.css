@@ -40,6 +40,7 @@ window#waybar {
 #pulseaudio,
 #tray,
 #mpris,
+#custom-internal-storage,
 #custom-power,
 #custom-temperature {
     padding: 0 10px;
@@ -94,6 +95,20 @@ window#waybar {
     color: #ff5555;
 }
 
+/* Shared ZFS data is mounted on demand and read-only. */
+#custom-internal-storage {
+    color: #8b93a7;
+}
+
+#custom-internal-storage.mounted {
+    color: #9ece6a;
+}
+
+#custom-internal-storage.partial,
+#custom-internal-storage.error {
+    color: #e0af68;
+}
+
 /* Tooltip */
 tooltip {
     background-color: rgba(20, 20, 20, 0.4);
@@ -118,6 +133,7 @@ tooltip label {
 #network,
 #pulseaudio,
 #mpris,
+#custom-internal-storage,
 #custom-power {
     transition: font-size 0.15s ease;
 }
@@ -129,6 +145,7 @@ tooltip label {
 #network:hover,
 #pulseaudio:hover,
 #mpris:hover,
+#custom-internal-storage:hover,
 #custom-power:hover {
     font-size: 14px;
 }
