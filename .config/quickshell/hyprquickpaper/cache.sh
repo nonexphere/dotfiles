@@ -9,6 +9,9 @@ wallpaper_path=$(jq -r '.wallpaper_path' "$CONFIG")
 cache_path=$(jq -r '.cache_path' "$CONFIG")
 cache_batch_size=$(jq -r '.cache_batch_size' "$CONFIG")
 
+[[ "$wallpaper_path" == /* ]] || wallpaper_path="$HOME/$wallpaper_path"
+[[ "$cache_path" == /* ]] || cache_path="$HOME/$cache_path"
+
 mkdir -p "$cache_path"
 
 echo "Wallpaper path: $wallpaper_path"

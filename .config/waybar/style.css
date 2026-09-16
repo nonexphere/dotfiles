@@ -35,14 +35,42 @@ window#waybar {
 /* Module spacing */
 #cpu,
 #memory,
-#custom-gpu,
 #clock,
+#network,
 #pulseaudio,
+#tray,
 #mpris,
+#custom-internal-storage,
 #custom-power,
-#temperature {
+#custom-temperature {
     padding: 0 10px;
     margin: 0 2px;
+}
+
+/* Workspaces are visible and clickable so navigation is discoverable. */
+#workspaces {
+    padding: 0 4px;
+}
+
+#workspaces button {
+    color: #8b93a7;
+    padding: 0 7px;
+    border-radius: 8px;
+}
+
+#workspaces button.active {
+    color: #ffffff;
+    background-color: rgba(122, 162, 247, 0.35);
+}
+
+#workspaces button.urgent {
+    color: #ffffff;
+    background-color: #f7768e;
+}
+
+#workspaces button:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.12);
 }
 
 /* Power */
@@ -63,8 +91,22 @@ window#waybar {
 }
 
 /* Temperature */
-#temperature.critical {
+#custom-temperature.critical {
     color: #ff5555;
+}
+
+/* Shared ZFS data is mounted on demand and read-only. */
+#custom-internal-storage {
+    color: #8b93a7;
+}
+
+#custom-internal-storage.mounted {
+    color: #9ece6a;
+}
+
+#custom-internal-storage.partial,
+#custom-internal-storage.error {
+    color: #e0af68;
 }
 
 /* Tooltip */
@@ -86,22 +128,24 @@ tooltip label {
 /* Interactive hover effect */
 #cpu,
 #memory,
-#custom-gpu,
-#temperature,
+#custom-temperature,
 #clock,
+#network,
 #pulseaudio,
 #mpris,
+#custom-internal-storage,
 #custom-power {
     transition: font-size 0.15s ease;
 }
 
 #cpu:hover,
 #memory:hover,
-#custom-gpu:hover,
-#temperature:hover,
+#custom-temperature:hover,
 #clock:hover,
+#network:hover,
 #pulseaudio:hover,
 #mpris:hover,
+#custom-internal-storage:hover,
 #custom-power:hover {
     font-size: 14px;
 }

@@ -1,139 +1,164 @@
-## Simple Hyprland Rice
+# 43PR Hyprland dotfiles — portable Arch fork
 
-**Full showcase: https://youtu.be/-fGqZo_W268**
+This fork preserves the visual setup from [43PR/dotfiles](https://github.com/43PR/dotfiles) while making installation explicit, recoverable, and portable. It targets current Arch Linux and Hyprland 0.56.x.
 
-Simple Hyprland setup focused on practical keybinds, productivity, and a smooth workflow easy to customize
-
-Feel free to use as inspiration or as a starting point for building your own setup.
-
-![](x.png)
-![](lock.png)
-![](z.png)
-![](ww.png)
-
-Wallpapers: https://wallhaven.cc/user/43pr
+The `acer-predator` profile is maintained for an Acer Predator Helios 300 PH315-52 with Intel UHD 630 and NVIDIA RTX 2060 Mobile. The portable base does not disable the laptop panel or force a discrete rendering GPU.
 
 ## Features
 
-* Waybar
-> Change volume with mouse wheel, mute, play/pause and next
-* Rofi
-> App search, clipboard history and switch opacity
-* Hyprlock
-* Wlogout
-* Custom wallpaper selector
-* Custom scripts
-* Spotify + Spicetify. Theme: text darkthemer
+- Hyprland Lua configuration
+- Waybar, Rofi, Hyprlock and Wlogout
+- Quickshell wallpaper selector
+- Clipboard history and screenshots
+- PipeWire media controls
+- Transactional configuration backups and restore
+- Non-mutating dry-run and dependency checks
+- Separate official Arch and reviewed AUR manifests
 
-### Wallpaper Selector
+## Scope boundary
 
-[hyprquickpaper](https://github.com/iamsurjog/hyprquickpaper)
+This repository installs desktop packages and user configuration only. It does **not** configure:
 
-> check out the original source it explains how to setup I just made changes to it 
+- filesystems or ZFS datasets;
+- kernels, initramfs or ZFS modules;
+- NVIDIA kernel drivers or PRIME;
+- bootloaders, ZFSBootMenu, EFI files or EFI variables;
+- system users, sudo, display managers or system services.
 
-### Most used keybinds
+Those belong to the operating-system provisioning process. Never run this installer as root.
 
-> **$mod = Super / Windows key**
+The shared-storage Waybar frontend expects the machine provisioning layer to
+install the root-owned `/usr/local/libexec/arch-internal-storage-control` helper
+and its exact-command sudoers policy. The desktop installer never creates or
+modifies that privileged helper itself.
 
-| Keybind     | Action                    |
-| ----------- | ------------------------- |
-| `Super + T` | Open terminal             |
-| `Super + D` | Open application launcher |
-| `Super + E` | Open file manager         |
-| `Super + B` | Open browser              |
-| `Super + W` | Open wallpaper selector   |
-| `Super + O` | Switch opacity            |
-| `Super + V` | Open clipboard history    |
-```ini
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("quickshell -c hyprquickpaper"))
+## First login quick start
+
+`SUPER` means the Windows/logo key. The session starts Waybar, Dunst,
+NetworkManager's tray applet, Hypridle, clipboard history, the Polkit agent and
+the wallpaper daemon automatically.
+
+- `SUPER+D`: open the Rofi application menu.
+- `SUPER+T`: open Kitty.
+- `SUPER+E`: open Thunar.
+- `SUPER+B`: open Firefox.
+- `SUPER+1` through `SUPER+0`: switch to workspaces 1 through 10.
+- `SUPER+SHIFT+1` through `SUPER+SHIFT+0`: move the active window to a workspace.
+- Numpad `1` through `9` with Num Lock enabled: switch to persistent workspaces 1 through 9, matching the GNOME bindings on this machine.
+- `CTRL` + numpad `1` through `9`: move the active window to the selected workspace.
+- `SUPER+Q`: close the active window.
+- `SUPER+Tab`: lock the session.
+- `SUPER+grave` (the key below Escape): open the logout/power menu.
+
+Waybar displays clickable workspaces on the left and network, audio, tray and
+power controls on the right. Click the network indicator to open
+`nm-connection-editor`; the tray also exposes the `nm-applet` Wi-Fi menu.
+
+On the Acer Predator installation, the disk icon reports the separately
+provisioned shared-ZFS state. Clicking it toggles only the reviewed read-only
+dataset allowlist. Actual mounts live below root-owned `/mnt/internal-arch`;
+`~/storage` is only a convenience link. A partial or busy state fails closed and
+must be inspected in a terminal.
+
+## Package sources
+
+- Official packages: [`manifests/packages-official.txt`](manifests/packages-official.txt)
+- Reviewed AUR packages: [`manifests/packages-aur.txt`](manifests/packages-aur.txt)
+- Runtime command ownership: [`manifests/runtime-commands.tsv`](manifests/runtime-commands.tsv)
+- Managed user paths: [`manifests/managed-paths.txt`](manifests/managed-paths.txt)
+- Required repository assets: [`manifests/assets.tsv`](manifests/assets.tsv)
+
+`wlogout` is currently the only AUR dependency. AUR installation is disabled unless `--with-aur` is explicit, and requires an already-reviewed `paru` or `yay` installation. Official packages always go through `pacman`.
+
+## Safe installation order
+
+Clone this fork and pin the reviewed commit before installation:
+
+```bash
+git clone https://github.com/nonexphere/dotfiles.git
+cd dotfiles
+git switch acer-predator-arch-zfs
 ```
-```ini
-hl.bind(mainMod .. " + O", hl.dsp.exec_cmd(home .. "/.config/hypr/scripts/opacity.sh"))
-```
-```ini
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
-```
-**Window Management and more**
-| Keybind         | Action              |
-| --------------- | ------------------- |
-| `Super + Q`     | Close active window |
-| `Super + F`     | Toggle fullscreen   |
-| `Super + Space` | Toggle floating     |
-| `Super + Tab`   | Lock screen         |
-| `Super + Esc`   | Open logout menu    |
-```ini
-hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("wlogout -b 1 -c 20 -r 20 -L 1700 -R 1700 -T 325 -B 325"))
-```
-**Move/resize window with mouse**
-```ini
-hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
-```
-```ini
-hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
-```
-**Toggle Waybar**
-```ini
-hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("sh -c 'pgrep -x waybar >/dev/null && pkill waybar || nohup waybar >/dev/null 2>&1 &'"))
+
+Preview all operations without writing to the package database or home:
+
+```bash
+./install.sh --dry-run --profile acer-predator --with-aur
 ```
 
----
+Install declared packages. This command deliberately uses `pacman -S --needed`; it never runs an implicit full-system `pacman -Syu`:
 
-### Installed Programs:
+```bash
+./install.sh --packages-only --profile acer-predator --with-aur
+```
+
+Check that every required command and asset is available:
+
+```bash
+./install.sh --check --profile acer-predator
+```
+
+Install only managed configuration paths:
+
+```bash
+./install.sh --config-only --profile acer-predator
+```
+
+Use `--non-interactive` only in a controlled provisioning environment after reviewing the dry-run.
+
+## Backups and rollback
+
+Every configuration installation creates a transaction under:
 
 ```text
-Hyprland
-Waybar
-Rofi
-Hyprlock
-Wlogout
-Quickshell
-awww
-Grim
-Slurp
-Cliphist
-wl-clipboard
+~/.config-backups/YYYY-MM-DD_HH-MM-SS/transaction.tsv
 ```
 
----
-## Installation
-> **Note:** Some paths and applications are specific to my setup. You may need to modify the configuration files to match your system.
+Only paths listed in `manifests/managed-paths.txt` are replaced. Existing managed paths are copied into that transaction first; unrelated files remain untouched.
 
-**Clone the repository and run the installer:**
+Restore a transaction with:
 
 ```bash
-git clone https://github.com/43PR/dotfiles.git
-cd dotfiles
-chmod +x install.sh
-./install.sh
+./install.sh --restore ~/.config-backups/YYYY-MM-DD_HH-MM-SS/transaction.tsv
 ```
 
-### What it does:
+The restore command accepts manifests only from the current user's `~/.config-backups` tree and rejects absolute or parent-traversal managed paths.
 
-The installer will modify your ~/.config directory. 
+## Acer Predator profile
 
-Existing configuration files that are being replaced will be backed up automatically.
+The profile overlay lives in [`profiles/acer-predator`](profiles/acer-predator). It:
 
-Install the required Arch Linux packages from packages.txt
+- keeps monitor discovery automatic so `eDP-1` remains available;
+- uses Brazilian and US keyboard layouts;
+- keeps Intel as the natural low-power compositor path;
+- selects Intel's `iHD` VA-API driver;
+- leaves NVIDIA application offload to the OS-provided `prime-run` command;
+- does not set `AQ_DRM_DEVICES`, global NVIDIA GL vendor overrides, or hard-coded DRM card numbers.
 
-Back up existing configuration files before replacing them
+The operating system must install and validate Intel media/Mesa, NVIDIA, PRIME and DRM KMS separately.
 
-Copy the dotfiles into ~/.config
+## Machine-portability changes
 
-Set the required script permissions
+This fork removes the upstream author's `/home/rp34` paths, personal GTK bookmarks, fixed `hwmon5`, disabled internal display and missing `w3.png` reference. CPU temperature is discovered by the `coretemp` hwmon name. The Waybar GPU poller is intentionally omitted so the NVIDIA GPU is not awakened every two seconds on battery.
 
-Enable the required user services
+## Validation
 
-After the installation finishes, restart Hyprland or log out and back in.
+Run the repository test suite:
 
 ```bash
-hyprctl reload
+./tests/test-installer.sh
+./tests/test-check-mode.sh
+./tests/test-portability.sh
+bash -n install.sh tests/*.sh .config/hypr/scripts/*.sh \
+  .config/quickshell/hyprquickpaper/*.sh .config/waybar/scripts/*.sh
 ```
 
-If you encounter any issues, check the relevant configuration files under: ~/.config/
+Native Hyprland, Quickshell, Waybar, portal, lock/logout, display, PRIME and suspend/resume checks must still be performed in a real Hyprland session. Static repository checks do not prove physical hardware behavior.
 
----
+## Upstream showcase
 
-* [hyprquickpaper](https://github.com/iamsurjog/hyprquickpaper)
-* [samaritan-sddm-theme](https://github.com/omerwk/samaritan-sddm-theme)
+Original showcase: <https://youtu.be/-fGqZo_W268>
 
+Original wallpaper source: <https://wallhaven.cc/user/43pr>
 
+This repository currently has no declared upstream software license. The fork retains upstream history and attribution; no additional upstream license is asserted here.

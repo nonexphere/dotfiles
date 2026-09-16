@@ -1,0 +1,6 @@
+label	path
+default-wallpaper	Wallpapers/w4.png
+lock-icon	.config/wlogout/icons/lock.png
+logout-icon	.config/wlogout/icons/logout.png
+reboot-icon	.config/wlogout/icons/reboot.png
+shutdown-icon	.config/wlogout/icons/shutdown.png

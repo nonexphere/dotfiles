@@ -1,13 +1,21 @@
 {
     "layer": "top",
     "position": "top",
-    "exclusive": false,
+    "exclusive": true,
     "height": 24,
     "spacing": 2,
 
-    "modules-left": ["cpu", "custom/gpu", "memory", "temperature"],
+    "modules-left": ["hyprland/workspaces", "cpu", "memory", "custom/temperature"],
     "modules-center": ["clock"],
-    "modules-right": ["mpris", "pulseaudio", "custom/power"],
+    "modules-right": ["mpris", "network", "pulseaudio", "tray", "custom/internal-storage", "custom/power"],
+
+    "hyprland/workspaces": {
+        "all-outputs": true,
+        "disable-scroll": false,
+        "format": "{name}",
+        "on-click": "activate",
+        "sort-by-number": true
+    },
 
     "cpu": {
         "format": "CPU {usage}%",
@@ -20,21 +28,11 @@
         "interval": 2
     },
 
-    "custom/gpu": {
-        "exec": "/home/rp34/.config/waybar/scripts/gpu_usage.sh",
-        "interval": 2,
-        "format": "GPU {}%",
-        "tooltip-format": "Skylake-H GT2: {}%"
-    },
-    
-    "temperature": {
-        "hwmon-path": "/sys/class/hwmon/hwmon5/temp1_input",
-        "critical-threshold": 80,
-        "format": " {temperatureC}°C",
-        "format-critical": " {temperatureC}°C",
-        "tooltip": true,
-        "tooltip-format": "CPU Temp: {temperatureC}°C",
-        "interval": 2
+    "custom/temperature": {
+        "exec": "$HOME/.config/waybar/scripts/cpu_temperature.sh",
+        "interval": 5,
+        "format": "{}",
+        "tooltip": false
     },
 
     "clock": {
@@ -59,6 +57,29 @@
         "tooltip": false,
         "on-click": "pavucontrol",
         "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+
+    "network": {
+        "format-wifi": "  {essid}",
+        "format-ethernet": "󰈀  Wired",
+        "format-disconnected": "󰖪  Offline",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}/{cidr}",
+        "tooltip-format-ethernet": "{ifname}\n{ipaddr}/{cidr}",
+        "tooltip-format-disconnected": "Network disconnected",
+        "on-click": "nm-connection-editor"
+    },
+
+    "tray": {
+        "spacing": 8
+    },
+
+    "custom/internal-storage": {
+        "exec": "$HOME/.config/waybar/scripts/internal_storage_status.sh",
+        "on-click": "$HOME/.config/waybar/scripts/internal_storage_toggle.sh",
+        "return-type": "json",
+        "interval": 5,
+        "exec-on-event": true,
+        "format": "{text}"
     },
 
     "custom/power": {
